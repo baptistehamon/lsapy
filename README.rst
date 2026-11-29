@@ -8,7 +8,7 @@ lsapy: Land Suitability Analysis in Python
     :width: 400px
     :alt: lsapy logo
 
-|pypi| |conda| |python-versions| |status| |testing| |coverage| |ruff| |pre-commit| |docs| |question| |preprint| |zenodo| |pyopensci|
+|pypi| |conda| |python-versions| |status| |testing| |coverage| |ruff| |pre-commit| |docs| |preprint| |zenodo| |pyopensci| |question|
 
 *lsapy* is a highly customizable, open-source Python library designed to streamline and enhance Land Suitability Analysis (LSA) workflows.
 Its objective is to make conducting LSA in Python easier and more accessible to users. The package implements a fuzzy-logic approach and

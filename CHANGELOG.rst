@@ -9,6 +9,7 @@ Contributor to this version: Baptiste Hamon (@baptistehamon).
 Internal changes
 ^^^^^^^^^^^^^^^^
 * *lsapy* now has guidelines in `AI_POLICY.md` and `AGENTS.md` files regarding AI-assisted contributions (issue `#174 <https://github.com/baptistehamon/lsapy/issues/174>`_, PR `#203 <https://github.com/baptistehamon/lsapy/pull/203>`_).
+* *pyOpenSci* peer-review badge have been added to the README (PR `#205 <https://github.com/baptistehamon/lsapy/pull/205>`_).
 
 v0.5.0 (2026-11-09)
 -------------------

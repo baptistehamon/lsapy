@@ -25,7 +25,7 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
   # Use ruff as a substitute for black, flake8, isort, pyupgrade,
   # pylint.
-    rev: v0.17.3
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: ['--fix', '--show-fixes']
@@ -46,7 +46,7 @@ repos:
     hooks:
       - id: vulture
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.9.1
+    rev: 0.9.2
     hooks:
       - id: nbstripout
         files: '.ipynb'

@@ -17,4 +17,5 @@ If you are interested in contributing to the project, please read the :doc:`Cont
 
     Contributing <contributing>
     ../roadmap
+    Support Policy <support>
     Code of Conduct <code_of_conduct>

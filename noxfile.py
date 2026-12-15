@@ -12,7 +12,7 @@ def _get_group_dependencies(*groups):
     return nox.project.dependency_groups(pyproject, *groups)
 
 
-@nox.session(python=["3.10", "3.11", "3.12", "3.13", "3.14"])
+@nox.session(python=["3.12", "3.13", "3.14"])
 def tests(session):
     session.install(".[complete]", *_get_group_dependencies("test"))
     session.run("pytest")

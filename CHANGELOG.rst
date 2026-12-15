@@ -6,10 +6,15 @@ v0.6.0 (unreleased)
 -------------------
 Contributor to this version: Baptiste Hamon (@baptistehamon).
 
+Breaking changes
+^^^^^^^^^^^^^^^^
+* Support for Python 3.10 and 3.11 has been dropped (issue `#206 <https://github.com/baptistehamon/lsapy/issues/206>`_, PR `#209 <https://github.com/baptistehamon/lsapy/pull/209>`_).
+
 Internal changes
 ^^^^^^^^^^^^^^^^
 * *lsapy* now has guidelines in `AI_POLICY.md` and `AGENTS.md` files regarding AI-assisted contributions (issue `#174 <https://github.com/baptistehamon/lsapy/issues/174>`_, PR `#203 <https://github.com/baptistehamon/lsapy/pull/203>`_).
 * *pyOpenSci* peer-review badge have been added to the README (PR `#205 <https://github.com/baptistehamon/lsapy/pull/205>`_).
+* A *Support Policy* has been added to the *Community* section of the documentation (issue `#206 <https://github.com/baptistehamon/lsapy/issues/206>`_, PR `#209 <https://github.com/baptistehamon/lsapy/pull/209>`_).
 
 v0.5.0 (2026-11-09)
 -------------------

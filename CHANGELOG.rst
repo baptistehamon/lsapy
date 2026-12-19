@@ -6,6 +6,10 @@ v0.6.0 (unreleased)
 -------------------
 Contributor to this version: Baptiste Hamon (@baptistehamon).
 
+New features
+^^^^^^^^^^^^
+* An absolute (``atol``) and relative (``rtol``) tolerance can now be specified in ``lsapy.aggregate.aggregate`` function to determine the limiting factor when using the ``limfactor`` aggregation method (issue `#181 <https://github.com/baptistehamon/lsapy/issues/181>`_, PR `#210 <https://github.com/baptistehamon/lsapy/pull/210>`_).
+
 Breaking changes
 ^^^^^^^^^^^^^^^^
 * Support for Python 3.10 and 3.11 has been dropped (issue `#206 <https://github.com/baptistehamon/lsapy/issues/206>`_, PR `#209 <https://github.com/baptistehamon/lsapy/pull/209>`_).

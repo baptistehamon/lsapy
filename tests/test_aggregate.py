@@ -205,23 +205,30 @@ class TestLimitingFactor:
 
     def test_values(self, limfactor_data, data):
         # should return the minimum value across the variables
-        np.testing.assert_array_equal(limfactor_data.limiting_factor.values, 0.7)
+        np.testing.assert_array_equal(limfactor_data["limiting_factor"], 0.7)
         # should return True for the variable with the minimum value
-        np.testing.assert_array_equal(
-            limfactor_data.limiting_variable.sel(variable="prcptot").values,
-            0,  # False for prcptot
+        np.testing.assert_array_equal(  # False for prcptot
+            limfactor_data["limiting_variable"].sel(variable="prcptot"), 0
         )
-        np.testing.assert_array_equal(
-            limfactor_data.limiting_variable.sel(variable="growing_degree_days").values,
-            1,  # True for gdd
+        np.testing.assert_array_equal(  # True for GDD
+            limfactor_data["limiting_variable"].sel(variable="growing_degree_days"), 1
         )
         # singlevar limiting factor
         res = aggregate(data, method="limfactor", variables=["prcptot"])
-        np.testing.assert_array_equal(res.limiting_factor.values, 0.9)
-        np.testing.assert_array_equal(res.limiting_variable.values, 1)  # True as only one variable
+        np.testing.assert_array_equal(res["limiting_factor"], 0.9)
+        np.testing.assert_array_equal(res["limiting_variable"], 1)  # True as only one variable
         res = aggregate(data, method="limfactor", variables=["growing_degree_days"])
-        np.testing.assert_array_equal(res.limiting_factor.values, 0.7)
-        np.testing.assert_array_equal(res.limiting_variable.values, 1)  # True as only one variable
+        np.testing.assert_array_equal(res["limiting_factor"], 0.7)
+        np.testing.assert_array_equal(res["limiting_variable"], 1)  # True as only one variable
+        # tolerance
+        res = aggregate(data, method="limfactor", atol=0.2)
+        np.testing.assert_array_equal(  # True for prcptot as within atol of min
+            res["limiting_variable"].sel(variable="prcptot"), 1
+        )
+        res = aggregate(data, method="limfactor", rtol=0.5)
+        np.testing.assert_array_equal(  # True for prcptot as within rtol of min
+            res["limiting_variable"].sel(variable="prcptot"), 1
+        )
 
 
 class TestAggregateErrors:

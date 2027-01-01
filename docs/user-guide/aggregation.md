@@ -61,7 +61,7 @@ methods = {
 }
 weights = [1, 2, 2]
 
-ds_agg = xr.merge([aggregate(ds, method=method, weights=weights) for method in methods.keys()])
+ds_agg = xr.merge([aggregate(ds, method=method, weights=weights) for method in methods])
 ds_agg
 ```
 
@@ -123,6 +123,25 @@ plt.show()
 ```
 
 This is useful because it shows the areas where a given variable is the limiting factor. For example, we can see that `var1` is the limiting factor in the top-left, top-right and bottom-right corners, while `var2` is the limiting factor in the bottom-left corner. By providing the limiting variable as a boolean value for each variable, we can also identify where two or more variables are limiting factors (i.e., where multiple variables have the same minimum value). Here, we can see that `var1` and `var3` are both limiting factors in the top-left corner.
+
+By default, the limiting variable is determined using {py:meth}`numpy.isclose`, which checks if two values are close to each other within a certain tolerance. This means that if two variables have the same minimum value (within the tolerance), they will both be considered limiting factors. You can use the `atol` or `rtol` parameters to specify an absolute or relative tolerance when determining the limiting variable (see {py:meth}`numpy.isclose` for default tolerance values). For example, if you set `atol=0.1`, any variable within 0.1 of the minimum value will be considered a limiting factor.
+
+```{code-cell} ipython3
+ds_agg_tol = aggregate(ds, method="limfactor", atol=0.1)
+limvar_tol = ds_agg_tol["limiting_variable"]
+limvar_tol
+```
+
+```{code-cell} ipython3
+fig, axes = plt.subplots(1, 3, figsize=(12, 3))
+for ax, var in zip(axes.flatten(), ds.data_vars):
+    limvar_tol.sel(variable=var).plot(ax=ax)
+    ax.set_title(f"{var}")
+plt.tight_layout()
+plt.show()
+```
+
+`var1` is now a limiting factor for all locations, while `var2` is a limiting factor for both bottom-left and bottom-right corners, and `var3` remains a limiting factor for the top-left corner.
 
 (agg.limvar.analysis)=
 
@@ -199,7 +218,7 @@ limvar = limvar.assign_attrs(
 limvar
 ```
 
-This workflow results in values indicating which variable(s) is/are the limiting. Each possible combination of limiting variables is assigned a unique index (starting from 1), and the mapping between the index and the variable(s) is stored as an attribute of the `limvar` DataArray. For example, in this case, a value of 1 corresponds to `var1`, 2 to `var2`, 3 to `var3`, 4 to `var1, var2`, etc.
+This workflow results in values indicating which variable(s) is/are the limiting. Each possible combination of limiting variables is assigned a unique index (starting from 0), and the mapping between the index and the variable(s) is stored as an attribute of the `limvar` DataArray. For example, in this case, a value of 0 corresponds to `var1`, 1 to `var2`, 2 to `var3`, 3 to `var1, var2`, etc.
 
 You can plot `limvar` to visualize the limiting variable(s) for each location:
 

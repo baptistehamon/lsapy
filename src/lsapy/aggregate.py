@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import xarray as xr
 
 __all__ = ["aggregate"]
@@ -71,6 +72,8 @@ def aggregate(
     method: str = "mean",
     variables: list[str] | None = None,
     weights: list[int | float] | None = None,
+    rtol: int | float | None = None,
+    atol: int | float | None = None,
 ) -> xr.DataArray | xr.Dataset:
     """
     Aggregate variables of an xarray.Dataset using specified methods.
@@ -88,6 +91,12 @@ def aggregate(
     weights : list[int | float], optional
         Weights for the variables when using weighted methods ('wmean', 'wgmean').
         If None, equal weights are assumed.
+    rtol : int | float, optional
+        If method is 'limfactor', the relative tolerance for determining the limiting factor.
+        Default used the default value of `np.isclose`.
+    atol : int | float, optional
+        If method is 'limfactor', the absolute tolerance for determining the limiting factor.
+        Default used the default value of `np.isclose`.
 
     Returns
     -------
@@ -125,7 +134,22 @@ def aggregate(
     if method == "limfactor":
         limval = da.min(dim="variable").rename("limiting_factor")
         limvar = (
-            xr.concat([ds[v] == limval for v in ds.data_vars], dim="variable")
+            xr.concat(
+                [
+                    xr.apply_ufunc(
+                        np.isclose,
+                        limval,
+                        ds[v],
+                        kwargs={
+                            name: val
+                            for name, val in zip(["rtol", "atol"], [rtol, atol], strict=True)
+                            if val is not None
+                        },
+                    )
+                    for v in ds.data_vars
+                ],
+                dim="variable",
+            )
             .assign_coords(variable=list(ds.data_vars))
             .rename("limiting_variable")
         )

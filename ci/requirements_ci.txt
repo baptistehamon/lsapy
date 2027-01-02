@@ -201,9 +201,9 @@ mdurl==0.1.2 \
     --hash=sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8 \
     --hash=sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba
     # via markdown-it-py
-nox==2026.8.17 \
-    --hash=sha256:8d9c69c9b996a59db1eb2c6968deaebc2edbc55317d205981bbc4a37351d3f2e \
-    --hash=sha256:a96a5286007cbc0d1eb1930e85738668f6722adba1ffaa48287296a96963086e
+nox==2026.12.24 \
+    --hash=sha256:814d2dd34c989368ceceaf27d08674e341dbbc5bfdc0835a8b782e51692749ef \
+    --hash=sha256:83f3ae4d2b0df02dd15a6c58a5cf205b9ec5a4fd5bb481e48b3e862ba5a9e4ae
     # via -r requirements_ci.in
 packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
